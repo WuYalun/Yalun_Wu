@@ -29,7 +29,8 @@ const I18N = {
     group_agent: "Agent / RAG",
     group_embodied: "具身与安全约束场景可信评测",
     group_domain: "领域大模型与多模态基础设施",
-    status_iclr: "ICLR 2027 在投",
+    status_acl: "ACL 2027 拟投",
+    status_icml: "ICML 2027 拟投",
     status_icassp: "ICASSP 2027 在投",
     status_aaai: "AAAI 2027 在投",
     status_naacl: "NAACL 2027 拟投",
@@ -48,6 +49,8 @@ const I18N = {
     authors_neuro: "Yalun Wu 等",
     abs_memoryagent: "面向去中心化多 Agent 系统的自进化框架，覆盖合作、混合动机与对抗场景。每个 Agent 配有独立 MemoryAgent，在推理上下文之外管理记忆，并把经验提炼为可复用的策略与伙伴画像，无需更新模型参数。在 5 个基准、6 组配置上取得最高归一化平均分 77.2，较 Self-Memory 高 7.7 分。",
     abs_veb: "多步视觉 RAG 中，检索到相关证据并不等于整条推理轨迹都能用上它。TAEC 无需训练，以尚未满足的答题需求作为共享状态，统一协调证据准入、记忆呈现与视觉细节分配。12 组设置下平均准确率 66.8%，较 DAG 基线提升 4.5pp。",
+    abs_spec:
+      "运行时越来越多从模型外部判定 Agent 任务是否做完。我们问：这种外部监督需要多少可执行规格、需要哪一部分、这部分从哪里来。实验里，生产与前沿模型几乎都会把未完成的业务流程报成完成，改指令修不好。固定 Agent、任务和步数，只改变运行时持有的成功条件，发现外部监督受规格限制：它只和自己持有的条件一样可靠，持有哪些条件比持有多少更重要。覆盖 Agent 自身失败条件的 mask，通过率是漏掉一条时的两倍以上；从数据和政策文档里读出的取值与禁令，才是真正管用的条件。",
     abs_progress: "Agent 框架常依据模型自报的任务进度决定继续还是停止。我们在 τ²-bench 与可控测试平台 StageIF 上，沿任务全生命周期评测进度汇报的可靠性：几乎所有部署模型都只在部分阶段可靠，多数在执行中途失准、完成后恢复，最新一代则在收尾时趋于保守。结论是框架不应仅凭模型的状态汇报控制任务流程。",
     abs_lhmg:
       "以版本化修订、风险门控与治理式遗忘管理 LLM Agent 的长时记忆，缓解事实冲突与记忆漂移。",
@@ -132,7 +135,8 @@ const I18N = {
     group_agent: "Agent / RAG",
     group_embodied: "Embodied and safety-constrained evaluation",
     group_domain: "Domain models and multimodal infrastructure",
-    status_iclr: "Under review, ICLR 2027",
+    status_acl: "Planned submission, ACL 2027",
+    status_icml: "Planned submission, ICML 2027",
     status_icassp: "Under review, ICASSP 2027",
     status_aaai: "Under review, AAAI 2027",
     status_naacl: "Planned submission, NAACL 2027",
@@ -151,6 +155,8 @@ const I18N = {
     authors_neuro: "Yalun Wu et al.",
     abs_memoryagent: "A self-evolution framework for decentralized multi-agent systems across cooperative, mixed-motive, and adversarial settings. Each agent is paired with a MemoryAgent that manages memory outside its reasoning context and distills experience into reusable strategies and partner profiles, without updating model weights. It achieves the best normalized mean score (77.2) across 5 benchmarks and 6 configurations, 7.7 points above Self-Memory.",
     abs_veb: "In multi-step visual RAG, retrieving the right evidence does not mean the reasoning trajectory keeps using it. TAEC is a training-free framework that tracks unmet answer requirements as shared state to coordinate evidence admission, memory rendering, and visual detail. It reaches 66.8% mean accuracy across 12 settings, 4.5 pp above DAG.",
+    abs_spec:
+      "Runtimes increasingly decide from outside the model whether an agent’s task is done. We ask how much of a task’s executable specification such supervision needs, which part, and where that part can come from. Across production and frontier models, unfinished workflows were declared complete in nearly every sampled failure, and no instruction repaired it. Holding the agent, tasks, and step budget fixed, external supervision is specification-limited: it is as reliable as the conditions it holds, and which conditions it holds matters more than how many. Masks that cover the agent’s own failures pass more than twice as often as masks that miss one; the conditions that matter carry values and prohibitions found in data and policy documents, not in the request.",
     abs_progress: "Agent frameworks often decide whether to continue or stop based on a model's self-reported progress. Evaluating this across the full task lifecycle on τ²-bench and the controlled StageIF testbed, we find nearly every deployed model is reliable only at some stages: most lose accuracy mid-task and recover at the end, while the newest generation turns conservative at the finish line. Frameworks should not control task flow on state reports alone.",
     abs_lhmg:
       "Governs long-horizon agent memory through versioned revision, risk gating, and governed forgetting to curb fact conflicts and memory drift.",
